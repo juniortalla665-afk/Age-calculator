@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- HEAD: metadata & links -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Age Calculator</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Load JS -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- NAV -->
+    <nav>
+        <a class="nav-link" href="/about">About</a>
+    </nav>
+
+    <main class="page">
+        <!-- CARD: the visible app area -->
+        <div class="card" role="region" aria-labelledby="title">
+            <h1 id="title">Age Calculator</h1>
+            <p class="subtitle">Enter your date of birth to calculate your exact age.</p>
+
+            <!-- FORM: date input + buttons -->
+            <form id="ageForm" class="form" novalidate>
+                <label for="dob" class="label">Date of Birth</label>
+                <!-- 'max' gets set by Js to today so future dates are blocked -->
+                <input type="date" id="dob" class="input" required aria-required="true" />
+
+                <div class="actions">
+                    <button type="button" id="calcBtn" class="btn">Calculate Age</button>
+                    <button type="reset" id="resetBtn" class="btn btn-ghost">Reset</button>
+                </div>
+                <!-- where errors will show -->
+                <p id="error" class="error" aria-live="polite" aria-atomic="true"></p>
+            </form>
+
+            <!-- RESULTS: live numbers + summary -->
+            <div id="result" class="result" aria-live="polite" aria-atomic="true">
+                <div class="grid">
+                    <div class="cell">
+                        <span id="years" class="big">--</span>
+                        <small>Years</small>
+                    </div>
+                    <div class="cell">
+                        <span id="months" class="big">--</span>
+                        <small>Months</small>
+                    </div>
+                    <div class="cell">
+                        <span id="days" class="big">--</span>
+                        <small>Days</small>
+                    </div>
+                </div>
+                <p id="summary" class="summary"></p>
+            </div>
+
+            <p class="hint">💡 Tip: press <kbd>Enter</kbd> in the date field to calculate.</p>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>Built By Junior ©</p>
+    </footer>
+</body>
+</html>
